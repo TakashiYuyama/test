@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'none'; style-src 'self' 'unsafe-inline'">
+  <title>オセロ対戦</title>
+  <link rel="stylesheet" href="./css/style.css?v=1">
+  <script type="module" src="./js/app.js?v=1"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <h1><span class="logo" aria-hidden="true"></span>オセロ対戦</h1>
+      <button id="toggle" class="top-button" type="button" aria-controls="setup" aria-expanded="false">対戦設定</button>
+    </header>
+
+    <section id="play" class="play" aria-label="対局">
+      <div class="scores">
+        <div id="black-card" class="score">
+          <span class="disc black" aria-hidden="true"></span>
+          <div class="score-label"><span>黒・先手</span><strong id="black-name">未選択</strong></div>
+          <output id="black-count" aria-label="黒の石数">2</output>
+        </div>
+        <div id="white-card" class="score">
+          <span class="disc white" aria-hidden="true"></span>
+          <div class="score-label"><span>白・後手</span><strong id="white-name">未選択</strong></div>
+          <output id="white-count" aria-label="白の石数">2</output>
+        </div>
+      </div>
+      <p id="status" class="status" role="status">oviceに接続中…</p>
+      <div class="board-area">
+        <div class="board-frame">
+          <div id="files" class="files" aria-hidden="true"></div>
+          <div id="ranks" class="ranks" aria-hidden="true"></div>
+          <div id="board" class="board" role="group" aria-label="オセロの盤面"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="setup" class="setup" aria-labelledby="setup-title" hidden>
+      <div>
+        <h2 id="setup-title">対戦する2人を選ぶ</h2>
+        <p id="setup-note" class="note">接続中の参加者から黒と白を選べます。</p>
+      </div>
+      <form id="lineup" class="lineup">
+        <label for="black-select"><span class="disc black" aria-hidden="true"></span>黒・先手</label>
+        <select id="black-select" required></select>
+        <label for="white-select"><span class="disc white" aria-hidden="true"></span>白・後手</label>
+        <select id="white-select" required></select>
+        <button id="start" class="primary" type="submit">対戦を開始</button>
+      </form>
+      <div id="management" hidden>
+        <button id="end" class="top-button" type="button">投了する</button>
+        <div id="confirm-end" class="confirmation" hidden>
+          <p id="confirm-text">この対戦で投了しますか？</p>
+          <div class="actions">
+            <button id="cancel-end" class="top-button" type="button">戻る</button>
+            <button id="approve-end" class="primary" type="button">投了する</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span class="connection"><i aria-hidden="true"></i><span id="people">接続を確認中</span></span>
+      <span id="role"></span>
+    </footer>
+  </main>
+</body>
+</html>
